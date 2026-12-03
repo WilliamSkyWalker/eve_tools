@@ -10,13 +10,21 @@
     <!-- Server KPI tiles -->
     <div class="kpi-row">
       <div class="card kpi" v-for="s in [{ st: serenity, key: 'gf' }, { st: tranquility, key: 'of' }]" :key="s.key">
-        <div class="kpi-badge" :class="s.key">
-          <span class="dot" :class="{ live: s.st.online, dead: !s.st.online && !s.st.loading }"></span>
-          {{ t('server.' + s.key) }}
-          <span class="kpi-status" :class="s.st.online ? 'online' : 'offline'">
-            <QueryProgress v-if="s.st.loading" :progress="s.st.completed / 3 * 100" />
-            <template v-else>{{ s.st.online ? t('home.online') : t('home.offline') }}</template>
-          </span>
+        <div>
+          <div class="kpi-badge" :class="s.key">
+            <span class="dot" :class="{ live: s.st.online, dead: !s.st.online && !s.st.loading }"></span>
+            {{ t('server.' + s.key) }}
+            <span class="kpi-status" :class="s.st.online ? 'online' : 'offline'">
+              <QueryProgress v-if="s.st.loading" :progress="s.st.completed / 3 * 100" />
+              <template v-else>{{ s.st.online ? t('home.online') : t('home.offline') }}</template>
+            </span>
+          </div>
+          <router-link
+            :to="{ name: 'market', params: { server: s.key } }"
+            :aria-label="t('server.' + s.key) + ' ' + t('nav.item.market')"
+          >
+            {{ t('nav.item.market') }}
+          </router-link>
         </div>
         <div class="kpi-stats">
           <div class="stat-block">
